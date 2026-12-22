@@ -3,6 +3,7 @@
 - [Enemy Ammo](#enemy-ammo)
   - [What it gives](#what-it-gives)
   - [What it does not fix](#what-it-does-not-fix)
+  - [Testing](#testing)
   - [Changelog](#changelog)
 
 ---
@@ -25,6 +26,10 @@ Items this addon gives are never dropped as loot. Your own party members are not
 ## What it does not fix
 
 This addon only supplies missing gems and ammunition. It does not fix other ways random bosses can end up with talents they cannot use. For example, a boss with two classes that need different weapons (a shield and a two-handed weapon, dual wielding, a staff, mindstars, or a bow) can only wield one class's weapons, so the other class's weapon talents stay unusable.
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
 ## Changelog
 

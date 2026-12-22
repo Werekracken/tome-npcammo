@@ -10,6 +10,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'leafo/gh-actions-lua@v13.1.0'
         - 'leafo/gh-actions-luarocks@v6.1.1'
+    '.github/workflows/tests.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'leafo/gh-actions-lua@v13.1.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
