@@ -1,6 +1,6 @@
 # Testing
 
-How this addon is tested and why. The approach comes from the [Gnomes addon](https://github.com/Werekracken/tome-gnomes/blob/main/TESTING.md), which also explains how to use it in other Tales of Maj'Eyal (ToME) addons.
+How this Tales of Maj'Eyal (ToME) addon is tested and why.
 
 ## Intent
 
