@@ -150,7 +150,7 @@ function M.simple()
 	end
 	function Actor:hasArcheryWeapon(kind, quickset)
 		if self.disarmed then return nil, "disarmed" end
-		local ammo = not quickset and self:getInven("QUIVER")[1]
+		local ammo = not quickset and (self:getInven("QUIVER") or {})[1]
 		if not ammo then return nil, "no ammo" end
 		if not ammo.archery_ammo then return nil, "bad ammo" end
 		local err = "no shooter"

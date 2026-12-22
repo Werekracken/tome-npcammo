@@ -47,8 +47,11 @@ function M.requirer(modules)
 	end
 end
 
---- Superload the addon's Actor.lua over the class base, as ToME does.
+--- Superload the addon's Actor.lua over the class base, as ToME does if init.lua asks for it.
 function M.superloadActor(base, stubs)
+	local init = {}
+	setfenv(assert(loadfile("init.lua")), init)()
+	assert(init.superload, "init.lua doesn't turn on superload, so the addon does nothing")
 	stubs.loadPrevious = function() return base end
 	return M.load("superload/mod/class/Actor.lua", M.env(stubs))
 end

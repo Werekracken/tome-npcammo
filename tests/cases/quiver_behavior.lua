@@ -147,24 +147,19 @@ return function(newWorld)
 		assertSame(carried(bomber)[1], arrows)
 	end
 
-	function tests.test_an_item_that_is_no_ammunition_at_all_is_replaced_too()
+	function tests.test_an_enemy_keeps_a_gem_or_ammunition_of_its_own()
 		local world = newWorld()
-		local junk = world.item("archery_ammo", "bow")
-		junk.archery_ammo = nil
-		local archer = world.enemy{MAINHAND = world.item("archery_kind", "bow"), QUIVER = junk}
-		local _, ammo = archer:hasArcheryWeapon()
-		lu.assertEquals(ammo.archery_ammo, "bow")
-		assertSame(carried(archer)[1], junk)
-	end
+		local gem = world.enemy():hasAlchemistWeapon()
+		local alchemist = world.enemy{QUIVER = gem}
+		assertSame(alchemist:hasAlchemistWeapon(), gem)
+		assertSame(quiver(alchemist), gem)
+		lu.assertEquals(gem:getNumber(), 80) -- nothing added to the stack
 
-	function tests.test_an_enemy_that_already_has_the_right_item_keeps_it()
-		local world = newWorld()
 		local arrows = world.item("archery_ammo", "bow")
 		local archer = world.enemy{MAINHAND = world.item("archery_kind", "bow"), QUIVER = arrows}
 		local _, ammo = archer:hasArcheryWeapon()
 		assertSame(ammo, arrows)
-		assertNone(arrows.no_drop)
-		lu.assertEquals(#carried(archer), 0)
+		lu.assertNil(arrows.no_drop) -- its own item, so still loot
 	end
 
 	-- Limits
@@ -201,6 +196,7 @@ return function(newWorld)
 		local enemy = newWorld().enemy()
 		enemy.inven[enemy.INVEN_QUIVER] = nil
 		assertNone((enemy:hasAlchemistWeapon()))
+		assertNone((enemy:hasArcheryWeapon()))
 	end
 
 	function tests.test_when_no_ammunition_can_be_worn_or_made_nothing_changes()

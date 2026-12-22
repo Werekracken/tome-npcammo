@@ -4,7 +4,7 @@ How this addon is tested and why. The approach comes from the [Gnomes addon](htt
 
 ## Intent
 
-A small number of tests that catch a lot for little upkeep. A test earns its place if it would catch a bug that Luacheck can't, that's easy to miss while playing, and that players would notice.
+The most coverage and impact from a small number of tests. Each test should protect something that matters to players, ideally several things at once, and cost little to keep up to date. Cover what the addon is for first, then what could spoil a game, such as errors or lost items. Skip rare cases with little effect, and anything another test already covers.
 
 - **Test behavior:** an enemy gets an item that fits, once, without losing what it had, and nobody else gets anything.
 - **Don't test data:** which gem or quiver comes out of ToME's lists is up to ToME.
