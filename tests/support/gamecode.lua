@@ -68,6 +68,12 @@ function M.source(text, name)
 	return assert(source, "ToME no longer defines "..name), params
 end
 
+--- Check that some of ToME's text contains expected (plain text, not a pattern). Use this instead of
+-- LuaUnit's assertStrContains, which can take minutes to report a failure in a large file.
+function M.assertHas(text, expected, where)
+	if not text:find(expected, 1, true) then lu.fail((where or "ToME").." no longer has: "..expected) end
+end
+
 --- Compile the named methods from a file's text, to run in env. Returns them by name.
 function M.functions(text, names, env)
 	local methods = {}
