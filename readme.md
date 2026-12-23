@@ -4,6 +4,8 @@
   - [What it gives](#what-it-gives)
   - [What it does not fix](#what-it-does-not-fix)
   - [Testing](#testing)
+  - [AI disclosure](#ai-disclosure)
+  - [License](#license)
   - [Changelog](#changelog)
 
 ---
@@ -30,6 +32,14 @@ This addon only supplies missing gems and ammunition. It does not fix other ways
 ## Testing
 
 See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
+
+## AI disclosure
+
+Sometimes AI assistance is used for code and documentation, but not for art or audio.
+
+## License
+
+The code is licensed under the [GNU GPL v3](LICENSE), the same license as ToME's.
 
 ## Changelog
 
