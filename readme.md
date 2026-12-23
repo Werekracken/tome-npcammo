@@ -35,7 +35,7 @@ See [TESTING.md](TESTING.md) for how the addon is tested and how to run the chec
 
 ## AI disclosure
 
-The code and documentation were written with AI assistance (Claude Code).
+Sometimes AI assistance is used for code and documentation, but not for art or audio.
 
 ## License
 
